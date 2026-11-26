@@ -1,0 +1,154 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    padding: 0 10px;
+    min-height: 100vh;
+    align-items: center;
+    background: darkcyan;
+    justify-content: center;
+}
+
+.caixa {
+    width: 100%;
+    max-width: 410px;
+    min-height: 265px;
+    height: auto;
+    background: #fff;
+    border-radius: 7px;
+    padding: 20px 25px 25px;
+    transition: height 0.2s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 21px;
+    font-weight: 500;
+}
+
+header p {
+    margin-top: 5px;
+    color: #575757;
+    font-size: 16px;
+}
+
+.caixa .form {
+    margin: 20px 0 25px;
+}
+
+.form :where(input, button) {
+    width: 100%;
+    height: 55px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    transition: 0.1s ease;
+}
+
+.form input {
+    font-size: 18px;
+    padding: 0 17px;
+    border: 1px solid #999;
+}
+
+.form input::placeholder {
+    color: #999;
+}
+
+.form button {
+    color: #fff;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 17px;
+    background: darkcyan;
+}
+
+.form button:hover {
+    background: #007777;
+}
+
+.form button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Área do QR Code */
+.qr-code {
+    opacity: 0;
+    display: flex;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 5px;
+    align-items: center;
+    pointer-events: none;
+    justify-content: center;
+    border: 1px solid transparent;
+    transition: opacity 0.5s ease, max-height 0.3s ease;
+}
+
+/* QR Code gerado */
+.caixa.active .qr-code {
+    opacity: 1;
+    max-height: 240px;
+    padding: 20px 0;
+    pointer-events: auto;
+    border-color: #ccc;
+}
+
+/* Canvas e imagem gerados pela biblioteca */
+.qr-code canvas,
+.qr-code img {
+    width: 170px;
+    height: 170px;
+}
+
+/* Botão de download */
+.download-btn {
+    width: 100%;
+    height: 50px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    background: #333;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.download-btn:hover {
+    background: #555;
+}
+
+.download-btn[hidden] {
+    display: none;
+}
+
+@media (max-width: 430px) {
+    .caixa {
+        padding: 16px 20px 20px;
+    }
+
+    header p {
+        color: #696969;
+    }
+
+    .form :where(input, button) {
+        height: 52px;
+    }
+
+    .qr-code canvas,
+    .qr-code img {
+        width: 160px;
+        height: 160px;
+    }
+}
